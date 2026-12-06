@@ -1,0 +1,6 @@
+{
+  "name": "FuelLedger — Vehicle Fuel Cost & Mileage Calculator",
+  "description": "Calculate exact trip, commute, and annual fuel costs across cars, bikes, scooters, SUVs, trucks, and EVs with real-world mileage averages and side-by-side comparison.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

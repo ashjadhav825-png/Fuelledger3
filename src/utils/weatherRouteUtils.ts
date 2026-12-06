@@ -1,4 +1,4 @@
-import { DistanceUnit, VehicleCategory } from '../types/vehicle';
+import { DistanceUnit, VehicleCategory } from '../types/vehicle.js';
 
 export interface LatLngPoint {
   lat: number;

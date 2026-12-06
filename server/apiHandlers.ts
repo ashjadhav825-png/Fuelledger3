@@ -7,13 +7,13 @@ import {
   parseOverpassStations,
   parsePhotonFeatures,
   PlaceSuggestionItem,
-} from '../src/utils/osmMappers';
+} from '../src/utils/osmMappers.js';
 import {
   LatLngPoint,
   NearbyStation,
   sampleRouteCheckpoints,
   StationFilterType,
-} from '../src/utils/weatherRouteUtils';
+} from '../src/utils/weatherRouteUtils.js';
 
 export interface ApiRequest {
   method?: string;
@@ -265,13 +265,18 @@ async function fetchNominatimStationsFallback(
   return [...fuelEls, ...evEls];
 }
 
+function readEnv(name: string): string {
+  const proc = (
+    globalThis as {
+      process?: { env?: Record<string, string | undefined> };
+    }
+  ).process;
+  return (proc?.env?.[name] || '').trim();
+}
+
 export function handleHealth(_req: ApiRequest, res: ApiResponse) {
   const hasMapsKey = Boolean(
-    (
-      process.env.VITE_GOOGLE_MAPS_API_KEY ||
-      process.env.GOOGLE_MAPS_API_KEY ||
-      ''
-    ).trim()
+    readEnv('VITE_GOOGLE_MAPS_API_KEY') || readEnv('GOOGLE_MAPS_API_KEY')
   );
   res.status(200).json({
     ok: true,
@@ -312,11 +317,8 @@ export async function handleWeather(req: ApiRequest, res: ApiResponse) {
     return;
   }
 
-  const serverMapsKey = (
-    process.env.VITE_GOOGLE_MAPS_API_KEY ||
-    process.env.GOOGLE_MAPS_API_KEY ||
-    ''
-  ).trim();
+  const serverMapsKey =
+    readEnv('VITE_GOOGLE_MAPS_API_KEY') || readEnv('GOOGLE_MAPS_API_KEY');
 
   const cacheKey = `${serverMapsKey ? 'gmp' : 'osm'}:${lat.toFixed(2)},${lng.toFixed(2)}`;
   const cached = getValidCache(weatherCache, cacheKey);

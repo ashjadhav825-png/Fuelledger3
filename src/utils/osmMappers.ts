@@ -6,7 +6,7 @@ import {
   WeatherHourlyItem,
   findClosestPointOnPath,
   haversineDistanceKm,
-} from './weatherRouteUtils';
+} from './weatherRouteUtils.js';
 
 export interface PlaceSuggestionItem {
   id: string;

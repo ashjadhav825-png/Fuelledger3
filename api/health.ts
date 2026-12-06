@@ -1,4 +1,4 @@
-import { ApiRequest, ApiResponse, handleHealth } from '../server/apiHandlers';
+import { ApiRequest, ApiResponse, handleHealth } from '../server/apiHandlers.js';
 
 export default function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method === 'OPTIONS') {

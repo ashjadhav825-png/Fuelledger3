@@ -1,4 +1,4 @@
-import { ApiRequest, ApiResponse, handleWeather } from '../server/apiHandlers';
+import { ApiRequest, ApiResponse, handleWeather } from '../server/apiHandlers.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method === 'OPTIONS') {
@@ -9,5 +9,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
-  await handleWeather(req, res);
+  try {
+    await handleWeather(req, res);
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Weather handler failed.',
+    });
+  }
 }
